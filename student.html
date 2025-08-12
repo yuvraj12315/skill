@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Login | SkillLink</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-card">
+      <h2>🎓 Student Login</h2>
+      <p class="subtitle">Welcome back! Please enter your credentials.</p>
+
+      <form action="#" method="POST" class="login-form">
+
+
+         <!-- login -->
+       <label>Email</label>
+       <input type="text" 
+       placeholder="Email or 10-digit number" 
+       pattern="([6-9]\d{9}|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})" 
+       required>
+
+         <!-- password -->
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+        
+        <label for="aadhar">Aadhar Number</label>
+        <input type="text" id="aadhar" name="aadhar" placeholder="aadhar no" title="Enter a 12-digit Aadhaar number (format: 1234 5678 9012)" required>
+        <!-- enrolment number -->
+        <label for="enrol">Enrolment No</label>
+        <input id="enrol" name="enrolment" type="text"
+       placeholder="e.g. 2025 or 2025CS123"
+       pattern="^\d{4}([A-Za-z0-9]{0,8})$"
+       title="Must start with 4 digits, optionally followed by up to 8 letters or digits"
+       maxlength="12" required>
+
+        <button type="submit">Login</button>
+      
+      </form>
+
+
+
+      <p class="extra">
+        Don’t have an account? <a href="http://google.com">Sign up</a>
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

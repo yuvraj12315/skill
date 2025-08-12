@@ -1,0 +1,590 @@
+/* 
+  Reset default spacing and apply consistent box sizing
+  Also sets a clean, modern font for all elements
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* 
+/* =========================
+   style.css — SkillLink Login
+   Ultra-advanced, responsive, accessible
+   Hinglish comments simple where needed
+   ========================= */
+
+/* ====== Variables (theme) ====== */
+/* Yahan color aur sizing variables define kiye gaye hain */
+:root{
+  --bg-1: #0f1724;         /* dark background 1 */
+  --bg-2: #102a43;         /* dark background 2 */
+  --accent-1: #6ee7b7;     /* mint accent */
+  --accent-2: #60a5fa;     /* blue accent */
+  --glass: rgba(255,255,255,0.06);
+  --glass-strong: rgba(255,255,255,0.09);
+  --card-radius: 18px;
+  --max-width: 1100px;
+  --gap: 28px;
+  --txt-light: #e6eef8;
+  --muted: #a8b3c7;
+  --shadow-lg: 0 20px 50px rgba(2,6,23,0.6);
+  --transition-fast: 220ms cubic-bezier(.2,.9,.3,1);
+}
+
+/* ====== Page reset & base ====== */
+/* Sab elements ka basic reset + box-sizing */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,body {
+  height: 100%;
+  margin: 0;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+               Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background: radial-gradient(1500px 700px at 15% 15%, rgba(59,130,246,0.10), transparent 12%),
+              radial-gradient(1200px 600px at 85% 85%, rgba(16,185,129,0.08), transparent 10%),
+              linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  color: var(--txt-light);
+  line-height: 1.35;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  :root { --transition-fast: 50ms linear; }
+}
+
+/* ====== Layout container ====== */
+/* Page center + responsive width */
+.container {
+  max-width: var(--max-width);
+  margin: 48px auto;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: center;
+}
+
+/* Page heading */
+.container > h1 {
+  font-size: clamp(1.4rem, 1.6vw + 0.8rem, 2.2rem);
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-weight: 600;
+  color: var(--txt-light);
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(2,6,23,0.5);
+}
+
+/* ====== Login options wrapper (cards grid) ====== */
+/* Grid for boxes — responsive columns */
+.login-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: var(--gap);
+  width: 100%;
+  align-items: stretch;
+  margin-top: 6px;
+  perspective: 1200px; /* for subtle 3D hover tilt */
+}
+
+/* Single link box common styles */
+/* Accessibility: links styled as cards — focus styles included */
+.login-box {
+  --inner-gap: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--inner-gap);
+  padding: 26px;
+  border-radius: var(--card-radius);
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow: var(--shadow-lg);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)),
+    var(--glass);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* ====== Decorative highlights (using pseudo elements) ====== */
+/* Top-left glow and soft diagonal sheen */
+.login-box::before,
+.login-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+/* soft radial glow */
+.login-box::before {
+  background: radial-gradient(600px 200px at 10% 10%, rgba(96,165,250,0.12), transparent 15%);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  transform: translateZ(-1px);
+}
+
+/* diagonal sheen */
+.login-box::after {
+  background: linear-gradient(120deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01) 30%, rgba(255,255,255,0) 60%);
+  opacity: 0.7;
+}
+
+/* ====== Variant: Student vs Client visuals ====== */
+/* Student: warm-green-blue accent */
+.login-box.student {
+  background:
+    linear-gradient(180deg, rgba(110,231,183,0.04), rgba(96,165,250,0.03)),
+    var(--glass);
+  border-color: rgba(110,231,183,0.12);
+}
+
+/* Client: cool-blue/purple accent */
+.login-box.client {
+  background:
+    linear-gradient(180deg, rgba(96,165,250,0.04), rgba(167,139,250,0.03)),
+    var(--glass);
+  border-color: rgba(96,165,250,0.12);
+}
+
+/* ====== Content inside the card ====== */
+.login-box h2 {
+  font-size: 1.15rem;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--txt-light);
+}
+
+/* short description text */
+.login-box p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 48ch;
+}
+
+/* small hint badge (corner) */
+.login-box .badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 0.78rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  color: var(--muted);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* ====== Hover / Focus interactions ====== */
+/* Hinglish comment: hover/focus se card thoda upar jata hai aur 3D tilt hota hai */
+.login-box:hover,
+.login-box:focus,
+.login-box:focus-within {
+  transform: translateY(-10px) rotateX(3deg) rotateY(2deg) scale(1.01);
+  box-shadow: 0 30px 70px rgba(2,6,23,0.65);
+  border-color: rgba(255,255,255,0.12);
+}
+
+/* Subtle shift of decorative layers on hover */
+.login-box:hover::before { transform: translateY(-8%) scale(1.02); opacity: 1; }
+.login-box:hover::after  { transform: translateY(-6%); opacity: 1; }
+
+/* Focus visible for keyboard users (important for accessibility) */
+/* Hinglish comment: keyboard se tab karne par clearly dikhe */
+.login-box:focus-visible {
+  outline: 3px solid rgba(96,165,250,0.18);
+  outline-offset: 6px;
+}
+
+/* ====== Icon or emoji styling (if you want to add) ====== */
+/* If heading contains an emoji, size adjust */
+.login-box h2 > .emoji {
+  display: inline-block;
+  transform: translateY(2px);
+  margin-right: 8px;
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+/* ====== Responsive adjustments ====== */
+/* Single column on small screens */
+@media (max-width: 880px) {
+  .login-options {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .container { padding: 26px; margin: 26px auto; }
+}
+
+/* Very small screens: reduce padding & min height */
+@media (max-width: 420px) {
+  .login-box {
+    padding: 18px;
+    min-height: 140px;
+    border-radius: 14px;
+  }
+  .login-box p { font-size: 0.9rem; }
+}
+
+/* ====== Touch-friendly hover fallback ====== */
+/* Hinglish: touch devices pe hover effect thoda kam karenge */
+@media (hover: none) and (pointer: coarse) {
+  .login-box:hover { transform: none; box-shadow: var(--shadow-lg); }
+  .login-box::before { opacity: 0.75; }
+}
+
+/* ====== Utility: small subtle divider under heading ====== */
+.login-options::before {
+  content: "";
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  border-radius: 99px;
+  display: block;
+  margin: 6px auto 0;
+  opacity: 0.95;
+}
+
+/* ====== Print & reduced UI ====== */
+@media print {
+  :root { --shadow-lg: none; }
+  body { background: white; color: black; }
+  .login-box { box-shadow: none; border: 1px solid #ddd; background: #fff; color: #111; }
+}
+
+/* ====== Small notes in Hinglish ====== */
+/* 
+  - Yeh CSS modern look deta hai: glass + soft glow + hover tilt.
+  - Accessibility: focus-visible diya hua hai taaki keyboard users ko dikhe.
+  - Responsive: grid 2-col se 1-col pe switch hota hai chote screens pe.
+  - Agar tum icons add karna chaho to <h2><span class="emoji">👤</span>Client Login</h2> use kar sakte ho.
+  - Colors, radius aur transitions variables me hai — asaani se change kar sakte ho.
+*/
+
+
+
+/* student login  */
+
+/* ===== RESET CSS ===== */
+/* Sab elements ka margin/padding reset karke font set kar rahe hain */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== BODY STYLE ===== */
+/* Background me gradient + center me form set kar rahe hain */
+body {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== LOGIN CONTAINER ===== */
+/* Form ko center aur responsive width de rahe hain */
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+/* ===== LOGIN CARD ===== */
+/* Glass effect, round corner, shadow aur animation lagayi */
+.login-card {
+  background: rgba(255, 255, 255, 0.1); /* transparent white */
+  backdrop-filter: blur(15px); /* glass blur effect */
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.5s ease-in-out; /* smooth appear animation */
+}
+
+/* ===== HEADING ===== */
+/* Title aur subtitle style */
+.login-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+/* ===== FORM ===== */
+/* Form ka layout column me aur gap between fields */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Labels ka color light rakha */
+label {
+  font-size: 0.85rem;
+  text-align: left;
+  color: #e0e0e0;
+}
+
+/* ===== INPUT FIELDS ===== */
+/* Input ka style, transparent background aur smooth hover/focus effect */
+input {
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Focus hone par input thoda bright ho jaye */
+input:focus {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+/* ===== BUTTON ===== */
+/* Button gradient color, rounded aur hover effect */
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff7eb3, #ff758c);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(82, 120, 204, 0.4);
+}
+
+/* ===== EXTRA LINKS ===== */
+/* Sign up link ka style */
+.extra {
+  margin-top: 15px;
+  font-size: 0.85rem;
+}
+
+.extra a {
+  color: #ffb6c1;
+  text-decoration: none;
+}
+
+.extra a:hover {
+  text-decoration: underline;
+}
+
+/* ===== ANIMATION ===== */
+/* Form appear hone ka effect */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+/* Mobile screen me font aur padding kam ho jaye */
+@media (max-width: 500px) {
+  .login-card {
+    padding: 20px;
+  }
+  .login-card h2 {
+    font-size: 1.5rem;
+  }
+}
+
+
+
+/* client login */
+
+/* ===== RESET CSS ===== */
+/* Sab elements ka default margin/padding remove & font set */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== BODY STYLE ===== */
+/* Background me gradient + form ko center me set kiya */
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== LOGIN CONTAINER ===== */
+/* Form ka wrapper jo responsive width rakhta hai */
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+/* ===== LOGIN CARD ===== */
+/* Glassmorphism effect + shadow + animation */
+.login-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* ===== HEADING ===== */
+/* Title aur subtitle styling */
+.login-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+/* ===== FORM ===== */
+/* Column layout with spacing */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Label styling */
+label {
+  font-size: 0.85rem;
+  text-align: left;
+  color: #e0e0e0;
+}
+
+/* ===== INPUT FIELDS ===== */
+/* Transparent fields with smooth hover/focus animation */
+input {
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Focus hone par bright & shadow */
+input:focus {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+/* ===== BUTTON ===== */
+/* Gradient button with hover effect */
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff7eb3, #ff758c);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 118, 150, 0.4);
+}
+
+/* ===== EXTRA LINKS ===== */
+/* Sign-up link style */
+.extra {
+  margin-top: 15px;
+  font-size: 0.85rem;
+}
+
+.extra a {
+  color: #ffb6c1;
+  text-decoration: none;
+}
+
+.extra a:hover {
+  text-decoration: underline;
+}
+
+/* ===== ANIMATION ===== */
+/* Form appear hone ka smooth effect */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+/* Small screens me padding aur font chota ho */
+@media (max-width: 500px) {
+  .login-card {
+    padding: 20px;
+  }
+  .login-card h2 {
+    font-size: 1.5rem;
+  }
+}
+

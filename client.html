@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Client Login | SkillLink</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-card client">
+      <h2>👤 Client Login</h2>
+      <p class="subtitle">Log in to manage your projects and find talent</p>
+
+      <form action="#" method="POST" class="login-form">
+        <!-- login -->
+      <label for="client-email">Email</label>
+      <input type="text" 
+       placeholder="Email or 10-digit number" 
+       pattern="([6-9]\d{9}|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})" 
+       required>
+        <!-- password -->
+        <label for="client-password">Password</label>
+        <input type="password" id="client-password" name="password" placeholder="••••••••" required>
+        <!-- aadhar number -->
+       <label for="aadhar">Aadhar Number</label>
+        <input type="text" id="aadhar" name="aadhar" placeholder="aadhar no" title="Enter a 12-digit Aadhaar number (format: 1234 5678 9012)" required>
+         
+        <!-- login with pan card -->
+      <label for="pan">PAN Card</label>
+      <input type="text" id="pan" name="pan" 
+       placeholder="ABCDE1234F" 
+       pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" 
+       title="Enter valid PAN (5 letters, 4 digits, 1 letter in uppercase)"  #agar user ne glat dala number toh waha pr yea msg show hoga 
+       style="text-transform:uppercase;"  
+       maxlength="10" required>
+       <button type="submit">Login</button>
+
+
+      </form>
+      
+
+      <p class="extra">
+        New to SkillLink? <a href="#">Create an account</a>
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>
